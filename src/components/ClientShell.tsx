@@ -28,7 +28,15 @@ export function ClientShell({ children }: { children: ReactNode }) {
   return (
     <>
       <div className={`db-loader ${loading ? "is-loading" : "is-hidden"}`}>
-        <span className="db-loader-mark">db</span>
+        <div className="db-loader-mark">
+          <img
+            src="/dillonbird/images/logo-transparent.png"
+            alt="Dillon & Bird"
+            className="db-loader-img"
+            width={56}
+            height={56}
+          />
+        </div>
       </div>
       <div className="db-progress-top" aria-hidden="true" />
       <div className="db-side-rail" aria-hidden="true">

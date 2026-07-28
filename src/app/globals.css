@@ -80,10 +80,15 @@ input {
   place-items: center;
   border: 1px solid rgba(52, 121, 246, 0.38);
   border-radius: 50%;
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: -0.08em;
   animation: dbPulse 1.05s ease-in-out infinite alternate;
+}
+
+.db-loader-img {
+  display: block;
+  width: 56px;
+  height: auto;
+  object-fit: contain;
+  background: transparent;
 }
 
 .db-progress-top {
