@@ -636,19 +636,23 @@ input {
 }
 
 .db-expertise {
-  min-height: 100vh;
-  padding: 108px 0;
+  min-height: auto;
+  padding: 66px 0;
   overflow: hidden;
 }
 
 .db-service-head {
   position: relative;
   z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .db-service-heading {
-  max-width: 520px;
-  margin-top: 24px;
+  max-width: 620px;
+  margin: 24px auto 0;
   color: rgba(8, 17, 31, 0.68);
 }
 
@@ -658,16 +662,20 @@ input {
 
 .db-service-window {
   position: relative;
-  margin-top: 86px;
+  margin-top: 24px;
   overflow: visible;
+  display: flex;
+  justify-content: center;
 }
 
 .db-service-rail {
   display: flex;
-  gap: 16px;
-  width: max-content;
-  padding-left: calc((100vw - min(1200px, calc(100vw - 56px))) / 2 + 500px);
-  padding-right: 11vw;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  width: auto;
+  padding: 0 14px;
+  margin: 0 auto;
 }
 
 .db-service-card {
