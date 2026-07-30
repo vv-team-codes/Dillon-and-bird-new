@@ -663,19 +663,25 @@ input {
 .db-service-window {
   position: relative;
   margin-top: 24px;
-  overflow: visible;
-  display: flex;
-  justify-content: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 14px;
+  -webkit-overflow-scrolling: touch;
 }
 
 .db-service-rail {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-wrap: nowrap;
   gap: 18px;
-  width: auto;
-  padding: 0 14px;
-  margin: 0 auto;
+  width: max-content;
+  padding: 0 18px;
+  margin: 0;
+  scroll-snap-type: x mandatory;
+}
+
+.db-service-card {
+  scroll-snap-align: start;
+  min-width: 420px;
 }
 
 .db-service-card {
