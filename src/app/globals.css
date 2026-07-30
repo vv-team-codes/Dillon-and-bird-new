@@ -701,7 +701,12 @@ input {
   filter: saturate(1.08);
 }
 
-.db-service-card img {
+.db-service-card img,
+.db-service-card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   transition: transform 0.65s ease;
 }
@@ -1387,5 +1392,56 @@ input {
 
   .db-success-card {
     min-height: 156px;
+  }
+}
+
+.db-service-window {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  padding-bottom: 16px;
+}
+
+.db-service-window::-webkit-scrollbar {
+  height: 8px;
+}
+
+.db-service-window::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.db-service-window::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+.db-service-rail {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  gap: 18px;
+  width: max-content !important;
+  padding: 0 18px;
+  margin: 0;
+  scroll-snap-type: x mandatory;
+}
+
+.db-service-card {
+  width: min(100vw - 48px, 448px) !important;
+  min-width: 280px;
+  max-width: 448px;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 900px) {
+  .db-service-rail {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    width: max-content !important;
+  }
+
+  .db-service-card {
+    height: 336px;
+    width: min(100vw - 48px, 448px) !important;
   }
 }
