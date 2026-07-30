@@ -9,7 +9,6 @@ import {
   Sparkles,
   type LucideIcon
 } from "lucide-react";
-import Image from "next/image";
 
 const serviceIcons: Record<string, LucideIcon> = {
   arrow: ArrowUpRight,
@@ -30,7 +29,12 @@ export function Services() {
             const Icon = serviceIcons[service.icon] ?? Building2;
             return (
               <article className="db-service-card" key={service.title}>
-                <Image src={service.image} alt={service.title} fill sizes="448px" />
+                <img
+                  src={service.image}
+                  alt={service.title}
+                  className="db-service-card-img"
+                  loading="lazy"
+                />
                 <div className="db-service-overlay" />
                 <Icon className="db-service-icon" size={26} />
                 <div className="db-service-copy">
