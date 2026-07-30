@@ -1,10 +1,22 @@
+"use client";
+
 import { Logo } from "@/components/Logo";
 import { services } from "@/data/site";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { useState, type FormEvent } from "react";
 
 export function Footer() {
   const footerServices = services.slice(0, 6);
+  const [email, setEmail] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!email.trim()) return;
+    setSubmitted(true);
+    setEmail("");
+  };
 
   return (
     <footer className="db-footer">
@@ -17,13 +29,13 @@ export function Footer() {
             structuring, and scalable growth across the GCC.
           </p>
           <div className="db-socials" aria-label="Social links">
-            <Link href="#" aria-label="LinkedIn">
+            <Link href="https://www.linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn">
               in
             </Link>
-            <Link href="#" aria-label="YouTube">
+            <Link href="https://www.youtube.com" target="_blank" rel="noreferrer" aria-label="YouTube">
               ▶
             </Link>
-            <Link href="#" aria-label="Instagram">
+            <Link href="https://www.instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
               ◎
             </Link>
           </div>
@@ -58,15 +70,25 @@ export function Footer() {
         <div className="db-newsletter">
           <p className="db-footer-kicker">Stay Updated</p>
           <p>Growth insights from across the GCC, straight to your inbox.</p>
-          <form>
+          <form onSubmit={handleSubmit}>
             <label className="sr-only" htmlFor="email">
               Email
             </label>
-            <input id="email" type="email" placeholder="you@company.com" />
+            <input
+              id="email"
+              type="email"
+              placeholder="you@company.com"
+              value={email}
+              onChange={(event) => {
+                setEmail(event.target.value);
+                if (submitted) setSubmitted(false);
+              }}
+            />
             <button type="submit" aria-label="Subscribe">
               <ArrowRight size={16} />
             </button>
           </form>
+          {submitted ? <p className="db-subscribe-status">Thanks — we’ll be in touch soon.</p> : null}
           <address>
             Meydan, Grandstand Building, 6th Floor, Al Meydan Road, Nad Al Sheba 1, Dubai, UAE
             <br />
@@ -79,9 +101,9 @@ export function Footer() {
       <div className="db-container db-footer-bottom">
         <p>© 2026. Dillon and Bird Consulting Partners. All rights reserved.</p>
         <div>
-          <Link href="#">Privacy Policy</Link>
-          <Link href="#">Terms &amp; Conditions</Link>
-          <Link href="#">Cookie Policy</Link>
+          <Link href="mailto:hello@dillonbird.com">Privacy Policy</Link>
+          <Link href="mailto:hello@dillonbird.com">Terms &amp; Conditions</Link>
+          <Link href="mailto:hello@dillonbird.com">Cookie Policy</Link>
         </div>
       </div>
     </footer>

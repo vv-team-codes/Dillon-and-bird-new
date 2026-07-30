@@ -14,7 +14,7 @@ export function CTA() {
             impactful growth across the region.
           </p>
           <div className="db-cta-actions">
-            <MagneticButton href="#top">Contact Us</MagneticButton>
+            <MagneticButton href="mailto:hello@dillonbird.com">Contact Us</MagneticButton>
             <MagneticButton href="tel:+971585570593" variant="ghost">
               +971 585 570 593
             </MagneticButton>

@@ -27,6 +27,9 @@ export function ClientShell({ children }: { children: ReactNode }) {
 
   return (
     <>
+      <a className="db-skip-link" href="#main-content">
+        Skip to content
+      </a>
       <div className={`db-loader ${loading ? "is-loading" : "is-hidden"}`}>
         <div className="db-loader-mark">
           <img

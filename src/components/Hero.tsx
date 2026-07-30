@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { MagneticButton } from "@/components/MagneticButton";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -29,7 +29,7 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.25, duration: 0.75 }}
         >
-          <span /> Strategy Consulting · UAE · GCC
+          <span /> Strategy Consulting &middot; UAE &middot; GCC
         </motion.p>
         <motion.h1
           initial={{ opacity: 0, y: 44, filter: "blur(10px)" }}
